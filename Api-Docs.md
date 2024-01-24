@@ -212,19 +212,19 @@ Returns all the products.
           "colors": "blue-red-yellow-orange-white-black",
           "size": ["x-small", "small", "medium", "large"],
           "description": "Sizes larger than xl will vary in price.",
-          "price": 15.99
+          "price": 15.99,
+          "ProductImages": [
+           {
+            "productId": 1,
+            "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
+            1717CrunchberryModelFront-337W.jpg",
+            "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
+            "color": "pink"
+           }
+          ]
         }
-     ],
-     "ProductImages": [
-        {
-         "productId": 1,
-         "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
-          1717CrunchberryModelFront-337W.jpg",
-         "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
-         "color": "pink"
-        }
-      ]
-    }
+       ]
+     }
     ```
 ### Get a single product.
 
@@ -251,19 +251,19 @@ Returns a single product by product id.
           "colors": "blue-red-yellow-orange-white-black",
           "size": ["x-small", "small", "medium", "large"],
           "description": "Sizes larger than xl will vary in price.",
-          "price": 15.99
+          "price": 15.99,
+          "ProductImages": [
+           {
+            "productId": 1,
+            "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
+            1717CrunchberryModelFront-337W.jpg",
+            "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
+            "color": "pink"
+           }
+          ]
         }
-     ],
-     "ProductImages": [
-        {
-         "productId": 1,
-         "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
-          1717CrunchberryModelFront-337W.jpg",
-         "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
-         "color": "pink"
-        }
-      ]
-    }
+       ]
+     }
     ```
 
 * Error response: Couldn't find a product with the specified id
@@ -691,6 +691,243 @@ Returns all the designs.
           "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
           "text_layers": 2,
           "design_price": 1.00
+        }
+     ]
+    }
+    ```
+### Get a single design.
+
+Returns a single design by design id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /designs/:designId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Designs": [
+        {
+          "id": 1,
+          "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+          "text_layers": 2,
+          "design_price": 1.00,
+          "tag": ""
+        }
+     ]
+    }
+    ```
+
+* Error response: Couldn't find a design with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Design couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Design
+
+Creates and returns a new design.
+
+* Require Authentication: true (only admin)
+* Request
+  * Method: POST
+  * URL: /designs
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Design url is required",
+        "Text layer is required",
+        "Design Price is required",
+      ]
+    }
+    ```
+
+### Edit a Design
+
+Updates and returns an existing design.
+
+* Require Authentication: true (only admin)
+* Require proper authorization: Design must be handled by admin.
+* Request
+  * Method: PUT
+  * URL: /designs/:designId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Design url is required",
+        "Text layer is required",
+        "Design Price is required",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find product with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Design couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Design
+
+Deletes an existing design.
+
+* Require Authentication: true (only admin)
+* Require proper authorization: Product must be handle by admin.
+* Request
+  * Method: DELETE
+  * URL: /designs/:designsId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find design with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Design couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## USER DESIGNS
+
+### Get all User designs.
+
+Returns all the designs the user created.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /user-designs
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "userDesigns": [
+        {
+          "id": 4,
+          "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+          "userid": 5
         }
      ]
     }
