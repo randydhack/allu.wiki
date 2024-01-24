@@ -588,3 +588,40 @@ Update and return an existing Product Image.
       ]
     }
     ```
+
+### Delete a Product Image
+
+Deletes an existing product image.
+
+* Require Authentication: true (only admin)
+* Require proper authorization: Product must be handle by admin.
+* Request
+  * Method: DELETE
+  * URL: /product-images/:productImageId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find product with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product Image couldn't be found",
+      "statusCode": 404
+    }
+    ```
