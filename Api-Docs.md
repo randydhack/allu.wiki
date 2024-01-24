@@ -853,7 +853,7 @@ Updates and returns an existing design.
     }
     ```
 
-* Error response: Couldn't find product with the specified id
+* Error response: Couldn't find design with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -923,23 +923,23 @@ Returns all the designs the user created.
 
     ```json
     {
-      "userDesigns": [
+      "UserDesigns": [
         {
           "id": 4,
           "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
           "userid": 5
         }
-     ]
+      ]
     }
     ```
-### Get a single design.
+### Get a single user design.
 
-Returns a single design by design id.
+Returns a single user design by id.
 
-* Require Authentication: false
+* Require Authentication: true
 * Request
   * Method: GET
-  * URL: /designs/:designId
+  * URL: /user-designs/:userDesignId
   * Body: none
 
 * Successful Response
@@ -950,19 +950,17 @@ Returns a single design by design id.
 
     ```json
     {
-      "Designs": [
+      "UserDesigns": [
         {
-          "id": 1,
-          "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-          "text_layers": 2,
-          "design_price": 1.00,
-          "tag": ""
+          "id": 4,
+          "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+          "userid": 5
         }
-     ]
+      ]
     }
     ```
 
-* Error response: Couldn't find a design with the specified id
+* Error response: Couldn't find a user design with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -970,29 +968,27 @@ Returns a single design by design id.
 
     ```json
     {
-      "message": "Design couldn't be found",
+      "message": "User Design couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Design
+### Create a User Design
 
-Creates and returns a new design.
+Creates and returns a new user design.
 
-* Require Authentication: true (only admin)
+* Require Authentication: true
 * Request
   * Method: POST
-  * URL: /designs
+  * URL: /user-designs
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-      "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
+      "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+      "userid": 5
     }
     ```
 
@@ -1005,10 +1001,8 @@ Creates and returns a new design.
     ```json
     {
       "id": 1,
-      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-      "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
+      "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+      "userid": 5
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -1026,31 +1020,27 @@ Creates and returns a new design.
       "statusCode": 400,
       "errors": [
         "Design url is required",
-        "Text layer is required",
-        "Design Price is required",
       ]
     }
     ```
 
-### Edit a Design
+### Edit a User Design
 
 Updates and returns an existing design.
 
-* Require Authentication: true (only admin)
-* Require proper authorization: Design must be handled by admin.
+* Require Authentication: true 
+* Require proper authorization: User must be owner of the design
 * Request
   * Method: PUT
-  * URL: /designs/:designId
+  * URL: /user-designs/:userDesignId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-      "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
+      "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+      "userid": 5
     }
     ```
 
@@ -1063,10 +1053,8 @@ Updates and returns an existing design.
     ```json
     {
       "id": 1,
-      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-      "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
+      "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
+      "userid": 5
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -1084,13 +1072,11 @@ Updates and returns an existing design.
       "statusCode": 400,
       "errors": [
         "Design url is required",
-        "Text layer is required",
-        "Design Price is required",
       ]
     }
     ```
 
-* Error response: Couldn't find product with the specified id
+* Error response: Couldn't find user design with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1103,15 +1089,15 @@ Updates and returns an existing design.
     }
     ```
 
-### Delete a Design
+### Delete a User Design
 
-Deletes an existing design.
+Deletes an existing user design.
 
-* Require Authentication: true (only admin)
-* Require proper authorization: Product must be handle by admin.
+* Require Authentication: true
+* Require proper authorization: User must be owner of design.
 * Request
   * Method: DELETE
-  * URL: /designs/:designsId
+  * URL: /user-designs/:userDesignsId
   * Body: none
 
 * Successful Response
