@@ -214,6 +214,15 @@ Returns all the products.
           "description": "Sizes larger than xl will vary in price.",
           "price": 15.99
         }
+     ],
+     "ProductImages": [
+        {
+         "productId": 1,
+         "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
+          1717CrunchberryModelFront-337W.jpg",
+         "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
+         "color": "pink"
+        }
       ]
     }
     ```
