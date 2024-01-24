@@ -687,16 +687,57 @@ Returns all the designs.
     {
       "Designs": [
         {
-          id: 1,
-          design_url: "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
-          text_layers: 2,
-          design_price: 1.00
+          "id": 1,
+          "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+          "text_layers": 2,
+          "design_price": 1.00
+        }
+     ]
+    }
+    ```
+### Get a single design.
+
+Returns a single design by design id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /designs/:designId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Designs": [
+        {
+          "id": 1,
+          "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+          "text_layers": 2,
+          "design_price": 1.00
         }
      ]
     }
     ```
 
-### Create a Product
+* Error response: Couldn't find a design with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Design couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Design
 
 Creates and returns a new product.
 
