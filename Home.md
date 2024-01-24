@@ -1,1 +1,1 @@
-Welcome to the allu wiki!
+[Temp Api Docs]()
