@@ -423,7 +423,7 @@ Deletes an existing product.
 * Require proper authorization: Product must be handle by admin.
 * Request
   * Method: DELETE
-  * URL: /product/:productId
+  * URL: /products/:productId
   * Body: none
 
 * Successful Response
@@ -718,7 +718,8 @@ Returns a single design by design id.
           "id": 1,
           "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
           "text_layers": 2,
-          "design_price": 1.00
+          "design_price": 1.00,
+          "tag": ""
         }
      ]
     }
@@ -739,23 +740,22 @@ Returns a single design by design id.
 
 ### Create a Design
 
-Creates and returns a new product.
+Creates and returns a new design.
 
 * Require Authentication: true (only admin)
 * Request
   * Method: POST
-  * URL: /products
+  * URL: /designs
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "name": "Sweater",
-      "colors": "blue-red-yellow-orange-white-black",
-      "size": ["x-small", "small", "medium", "large"],
-      "description": "Sizes larger than xl will vary in price.",
-      "price": 15.99
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
     }
     ```
 
@@ -768,11 +768,10 @@ Creates and returns a new product.
     ```json
     {
       "id": 1,
-      "name": "Sweater",
-      "colors": "blue-red-yellow-orange-white-black",
-      "size": ["x-small", "small", "medium", "large"],
-      "description": "Sizes larger than xl will vary in price.",
-      "price": 15.99,
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -789,35 +788,32 @@ Creates and returns a new product.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": [
-        "Name is required",
-        "Color is required",
-        "Size is required",
-        "Description is required",
-        "Price is required"
+        "Design url is required",
+        "Text layer is required",
+        "Design Price is required",
       ]
     }
     ```
 
-### Edit a Product
+### Edit a Design
 
-Updates and returns an existing product.
+Updates and returns an existing design.
 
 * Require Authentication: true (only admin)
-* Require proper authorization: Product must be handled by admin.
+* Require proper authorization: Design must be handled by admin.
 * Request
   * Method: PUT
-  * URL: /products/:productId
+  * URL: /designs/:designId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "name": "Sweater",
-      "colors": "blue-red-yellow-orange-white-black",
-      "size": ["x-small", "small", "medium", "large"],
-      "description": "Sizes larger than xl will vary in price.",
-      "price": 15.99
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
     }
     ```
 
@@ -830,11 +826,10 @@ Updates and returns an existing product.
     ```json
     {
       "id": 1,
-      "name": "Sweater",
-      "colors": "blue-red-yellow-orange-white-black",
-      "size": ["x-small", "small", "medium", "large"],
-      "description": "Sizes larger than xl will vary in price.",
-      "price": 15.99
+      "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+      "text_layers": 2,
+      "design_price": 1.00,
+      "tag": ""
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -851,11 +846,9 @@ Updates and returns an existing product.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": [
-        "Name is required",
-        "Color is required",
-        "Size is required",
-        "Description is required",
-        "Price is required"
+        "Design url is required",
+        "Text layer is required",
+        "Design Price is required",
       ]
     }
     ```
@@ -868,20 +861,20 @@ Updates and returns an existing product.
 
     ```json
     {
-      "message": "Product couldn't be found",
+      "message": "Design couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Product
+### Delete a Design
 
-Deletes an existing product.
+Deletes an existing design.
 
 * Require Authentication: true (only admin)
 * Require proper authorization: Product must be handle by admin.
 * Request
   * Method: DELETE
-  * URL: /product/:productId
+  * URL: /designs/:designsId
   * Body: none
 
 * Successful Response
@@ -897,7 +890,7 @@ Deletes an existing product.
     }
     ```
 
-* Error response: Couldn't find product with the specified id.
+* Error response: Couldn't find design with the specified id.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -905,7 +898,7 @@ Deletes an existing product.
 
     ```json
     {
-      "message": "Product couldn't be found",
+      "message": "Design couldn't be found",
       "statusCode": 404
     }
     ```
