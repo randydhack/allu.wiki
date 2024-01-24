@@ -226,6 +226,45 @@ Returns all the products.
       ]
     }
     ```
+### Get a single product.
+
+Returns a single product by product id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /products/:productId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Products": [
+        {
+          "id": 2,
+          "name": "Sweater",
+          "colors": "blue-red-yellow-orange-white-black",
+          "size": ["x-small", "small", "medium", "large"],
+          "description": "Sizes larger than xl will vary in price.",
+          "price": 15.99
+        }
+     ],
+     "ProductImages": [
+        {
+         "productId": 1,
+         "img_url": "https://cdnp.sanmar.com/medias/sys_master/images/images/hbc/h92/10234018922526/9671-Crunchberry-1- 
+          1717CrunchberryModelFront-337W.jpg",
+         "description": "Basic shirt made of cotton. Soft-washed, garment-dyed fabric.",
+         "color": "pink"
+        }
+      ]
+    }
+    ```
 
 * Error response: Couldn't find a product with the specified id
   * Status Code: 404
@@ -613,7 +652,7 @@ Deletes an existing product image.
     }
     ```
 
-* Error response: Couldn't find product with the specified id.
+* Error response: Couldn't find product image with the specified id.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -622,6 +661,210 @@ Deletes an existing product image.
     ```json
     {
       "message": "Product Image couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## DESIGNS
+
+### Get all designs.
+
+Returns all the designs.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /designs
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Designs": [
+        {
+          id: 1,
+          design_url: "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
+          text_layers: 2,
+          design_price: 1.00
+        }
+     ]
+    }
+    ```
+
+### Create a Product
+
+Creates and returns a new product.
+
+* Require Authentication: true (only admin)
+* Request
+  * Method: POST
+  * URL: /products
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Sweater",
+      "colors": "blue-red-yellow-orange-white-black",
+      "size": ["x-small", "small", "medium", "large"],
+      "description": "Sizes larger than xl will vary in price.",
+      "price": 15.99
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "name": "Sweater",
+      "colors": "blue-red-yellow-orange-white-black",
+      "size": ["x-small", "small", "medium", "large"],
+      "description": "Sizes larger than xl will vary in price.",
+      "price": 15.99,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Name is required",
+        "Color is required",
+        "Size is required",
+        "Description is required",
+        "Price is required"
+      ]
+    }
+    ```
+
+### Edit a Product
+
+Updates and returns an existing product.
+
+* Require Authentication: true (only admin)
+* Require proper authorization: Product must be handled by admin.
+* Request
+  * Method: PUT
+  * URL: /products/:productId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Sweater",
+      "colors": "blue-red-yellow-orange-white-black",
+      "size": ["x-small", "small", "medium", "large"],
+      "description": "Sizes larger than xl will vary in price.",
+      "price": 15.99
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "name": "Sweater",
+      "colors": "blue-red-yellow-orange-white-black",
+      "size": ["x-small", "small", "medium", "large"],
+      "description": "Sizes larger than xl will vary in price.",
+      "price": 15.99
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Name is required",
+        "Color is required",
+        "Size is required",
+        "Description is required",
+        "Price is required"
+      ]
+    }
+    ```
+
+* Error response: Couldn't find product with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Product
+
+Deletes an existing product.
+
+* Require Authentication: true (only admin)
+* Require proper authorization: Product must be handle by admin.
+* Request
+  * Method: DELETE
+  * URL: /product/:productId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find product with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
