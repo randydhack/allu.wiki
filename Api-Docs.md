@@ -209,7 +209,7 @@ Returns all the products.
         {
           "id": 2,
           "name": "Sweater",
-          "colors": "blue-red-yellow-orange-white-black",
+          "colors": ["blue-red-yellow-orange-white-black"],
           "size": ["x-small", "small", "medium", "large"],
           "description": "Sizes larger than xl will vary in price.",
           "price": 15.99,
