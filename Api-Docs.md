@@ -1125,3 +1125,246 @@ Deletes an existing user design.
       "statusCode": 404
     }
     ```
+
+## BATCHES
+
+### Get all batches.
+
+Returns all the batches the user created.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /batch
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Batches": [
+        {
+          "id": 1,
+          "productId": 1,
+          "xs": 5,
+          "s":5,
+          "m": 5,
+          "designId": 3
+        }
+      ]
+    }
+    ```
+### Get a single batch.
+
+Returns a single batch by id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /batch/:batchId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Batches": [
+        {
+          "id": 1,
+          "productId": 1,
+          "xs": 5,
+          "s":5,
+          "m": 5,
+          "designId": 3
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a batch with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Batch couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Batch
+
+Creates and returns a new batch.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /batch
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "productId": 1,
+      "xs": 5,
+      "s":5,
+      "m": 5,
+      "designId": 3
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "productId": 1,
+      "xs": 5,
+      "s":5,
+      "m": 5,
+      "designId": 3,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Product id is required",
+
+      ]
+    }
+    ```
+
+### Edit a Batch
+
+Updates and returns an existing batch.
+
+* Require Authentication: true 
+* Require proper authorization: User must be owner of the batch
+* Request
+  * Method: PUT
+  * URL: /batch/:batchId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "productId": 1,
+      "xs": 5,
+      "s":5,
+      "m": 5,
+      "designId": 3,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "productId": 1,
+      "xs": 5,
+      "s":5,
+      "m": 5,
+      "designId": 3,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Product id is required",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find batch with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Batch couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Batch
+
+Deletes an existing batch.
+
+* Require Authentication: true
+* Require proper authorization: User must be owner of batch.
+* Request
+  * Method: DELETE
+  * URL: /batch/:batchId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find batch with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Batch couldn't be found",
+      "statusCode": 404
+    }
+    ```
