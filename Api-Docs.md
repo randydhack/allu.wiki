@@ -1368,3 +1368,306 @@ Deletes an existing batch.
       "statusCode": 404
     }
     ```
+
+## ORDERS
+
+### Get all orders.
+
+Returns all the orders the user created.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /orders
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Orders": [
+        {
+          "id": 1,
+          "userId": 2,
+          "address": "123 Fargo Street",
+          "products": [{
+            "id": 1,
+            "productId": 1,
+            "xs": 5,
+            "s":5,
+            "m": 5,
+            "designId": 3,
+          }],
+          "special_request": "I am a little lost on designs, so I picked one from your selection.",
+          "quote": 1.50,
+          "workforce_race": false,
+          "processed": true,
+        }
+      ]
+    }
+    ```
+### Get a single order.
+
+Returns a single order by id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /orders/:orderId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Orders": [
+        {
+          "id": 1,
+          "userId": 2,
+          "address": "123 Fargo Street",
+          "products": [{
+            "id": 1,
+            "productId": 1,
+            "xs": 5,
+            "s":5,
+            "m": 5,
+            "designId": 3,
+          }],
+          "special_request": "I am a little lost on designs, so I picked one from your selection.",
+          "quote": 1.50,
+          "workforce_race": false,
+          "processed": true,
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find an order with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Order couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create an Order
+
+Creates and returns a new order.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /orders
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "userId": 2,
+      "address": "123 Fargo Street",
+      "products": [{
+         "id": 1,
+         "productId": 1,
+         "xs": 5,
+         "s":5,
+         "m": 5,
+         "designId": 3,
+       }],
+       "special_request": "I am a little lost on designs, so I picked one from your selection.",
+       "quote": 1.50,
+       "workforce_race": false,
+       "processed": true,
+      }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 2,
+      "address": "123 Fargo Street",
+      "products": [{
+         "id": 1,
+         "productId": 1,
+         "xs": 5,
+         "s":5,
+         "m": 5,
+         "designId": 3,
+       }],
+       "special_request": "I am a little lost on designs, so I picked one from your selection.",
+       "quote": 1.50,
+       "workforce_race": false,
+       "processed": true,
+       "createdAt": "2021-11-19 20:39:36",
+       "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "User id is required",
+        "Products is required",
+        "Quote is required",
+        "Workforce race is required",
+        "Processed is required",
+      ]
+    }
+    ```
+
+### Edit an Order
+
+Updates and returns an existing order.
+
+* Require Authentication: true 
+* Require proper authorization: User must be owner of the order
+* Request
+  * Method: PUT
+  * URL: /orders/:orderId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "userId": 2,
+      "address": "123 Fargo Street",
+      "products": [{
+         "id": 1,
+         "productId": 1,
+         "xs": 5,
+         "s":5,
+         "m": 5,
+         "designId": 3,
+       }],
+       "special_request": "I am a little lost on designs, so I picked one from your selection.",
+       "quote": 1.50,
+       "workforce_race": false,
+       "processed": true,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 2,
+      "address": "123 Fargo Street",
+      "products": [{
+         "id": 1,
+         "productId": 1,
+         "xs": 5,
+         "s":5,
+         "m": 5,
+         "designId": 3,
+       }],
+       "special_request": "I am a little lost on designs, so I picked one from your selection.",
+       "quote": 1.50,
+       "workforce_race": false,
+       "processed": true,
+       "createdAt": "2021-11-19 20:39:36",
+       "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "User id is required",
+        "Products is required",
+        "Quote is required",
+        "Workforce race is required",
+        "Processed is required",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find order with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Order couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete an Order
+
+Deletes an existing order.
+
+* Require Authentication: true
+* Require proper authorization: User must be owner of order.
+* Request
+  * Method: DELETE
+  * URL: /orders/:orderId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find order with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Order couldn't be found",
+      "statusCode": 404
+    }
+    ```
