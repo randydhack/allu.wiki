@@ -2,7 +2,7 @@
 
 ```js
 Store =  {
-  Session: {user: {userData}},
+  Session: {isAuth: Boolean, user: {userData}},
 
   Cart: {
     {CartData}
