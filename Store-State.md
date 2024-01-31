@@ -4,18 +4,16 @@
 Store = {
   Session: {isAuth: Boolean, user: {userData}},
 
-  Cart: {
-        CartData
-  }
+  Cart: {CartData}
 
   Products: {
-	allProducts: [productId]: {productData},
-        //Might not need singleProduct
-        singleProduct: {productData}
+     allProducts: [productId]: {productData},
+     //Might not need singleProduct
+     singleProduct: {productData}
   },
   Orders: {
-         allOrders: {[orderId]: {orderData}},
-         singleOrder: {orderData}
+     allOrders: {[orderId]: {orderData}},
+     singleOrder: {orderData}
   		
   },
   Designs: {
@@ -23,6 +21,9 @@ Store = {
      allDesigns: [designId]: {designData}, 
      userDesigns: null, 
   },
-  Batches: {isLoaded: Boolean, allBatches: {}, singleBatch: {}}
+  Batches: {
+     isLoaded: Boolean, 
+     allBatches: {}, 
+     singleBatch: {}}
   
 ```
