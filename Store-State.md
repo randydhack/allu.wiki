@@ -1,10 +1,12 @@
 ## Redux Store Shape
 
 ```js
-Store =  {
+Store = {
   Session: {isAuth: Boolean, user: {userData}},
 
-  Carts: {CartData}
+  Cart: {
+        CartData
+  }
 
   Products: {
 	allProducts: [productId]: {productData},
