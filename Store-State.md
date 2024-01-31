@@ -29,6 +29,7 @@ Store =  {
       [orderId]: {orderData}
       optionalOrderedList: [],
     },
+   singleOrder: {orderData}
   		
 },
   
