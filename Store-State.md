@@ -6,20 +6,15 @@ Store =  {
 
   Cart: {
     {CartData}
-},
 
   Products: {
 //Use Listings slice when on search or landing page
 	allProducts: {
-       [productId]: {
-         productData,
-   }, 
+       [productId]: {productData}, 
 //Might not need singleProduct
       singleProduct: {
-      productId: {
-        {productData}
-      },
-  optionalOrderedList: [],
+      productId: productData,
+      optionalOrderedList: [],
   },
 
   },
