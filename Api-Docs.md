@@ -26,7 +26,8 @@ Returns the information about the current user that is logged in.
         "id": 1,
         "firstName": "John",
         "lastName": "Smith",
-        "email": "john.smith@gmail.com"
+        "email": "john.smith@gmail.com",
+        "admin": null,
       }
     }
     ```
@@ -76,6 +77,7 @@ information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
+        "admin": null,
         "token": ""
       }
     }
@@ -129,6 +131,7 @@ user's information.
       "firstName": "John",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
+      "admin": null,
       "password": "secret password"
     }
     ```
@@ -316,8 +319,6 @@ Creates and returns a new product.
       "size": ["x-small", "small", "medium", "large"],
       "description": "Sizes larger than xl will vary in price.",
       "price": 15.99,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -377,9 +378,7 @@ Updates and returns an existing product.
       "colors": "blue-red-yellow-orange-white-black",
       "size": ["x-small", "small", "medium", "large"],
       "description": "Sizes larger than xl will vary in price.",
-      "price": 15.99
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "price": 15.99,
     }
     ```
 
@@ -719,8 +718,7 @@ Returns a single design by design id.
           "id": 1,
           "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
           "text_layers": 2,
-          "design_price": 1.00,
-          "tag": ""
+          "design_price": 1.00
         }
      ]
     }
@@ -755,8 +753,7 @@ Creates and returns a new design.
     {
       "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
       "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
+      "design_price": 1.00
     }
     ```
 
@@ -771,10 +768,7 @@ Creates and returns a new design.
       "id": 1,
       "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
       "text_layers": 2,
-      "design_price": 1.00,
-      "tag": ""
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "design_price": 1.00
     }
     ```
 
@@ -814,7 +808,6 @@ Updates and returns an existing design.
       "design_url": "https://www.uberprints.com/assets/images/templates/cat/boxing.png",
       "text_layers": 2,
       "design_price": 1.00,
-      "tag": ""
     }
     ```
 
@@ -1004,8 +997,6 @@ Creates and returns a new user design.
       "id": 1,
       "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
       "userid": 5
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1056,8 +1047,6 @@ Updates and returns an existing design.
       "id": 1,
       "img_url": "https://i.pinimg.com/474x/a1/7e/23/a17e23192907c8bfed8d6cb6923107e0.jpg",
       "userid": 5
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
     }
     ```
 
@@ -1133,7 +1122,7 @@ Deletes an existing user design.
 
 Returns all the batches the user created.
 
-* Require Authentication: true
+* Require Authentication: true (admin only)
 * Request
   * Method: GET
   * URL: /batch
@@ -1185,6 +1174,30 @@ Returns a single batch by id.
           "s":5,
           "m": 5,
           "designId": 3
+          "Cart": {
+           
+          },
+          "Product": {
+            "size": [
+            "small",
+            "medium",
+            "large",
+            "x-large",
+            "2x-large",
+            "3x-large"
+             ],
+            "id": 1,
+            "name": "Heavy-T",
+            "description": "Sizes larger than xl will vary in price.",
+            "price": 9.99,
+          },
+          "Design": {
+            "id": 3,
+            "design_url": "https://allutestbucket.s3.amazonaws.com/aventura_3.png",
+            "text_layers": 1,
+            "design_price": 0.5
+          },
+          "UserDesign": { null },
         }
       ]
     }
@@ -1240,8 +1253,6 @@ Creates and returns a new batch.
       "s":5,
       "m": 5,
       "designId": 3,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1299,8 +1310,6 @@ Updates and returns an existing batch.
       "s":5,
       "m": 5,
       "designId": 3,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
     }
     ```
 
@@ -1391,29 +1400,57 @@ Returns all the orders the user created.
     ```json
     {
       "Orders": [
-        {
-          "id": 1,
-          "userId": 2,
-          "address": "123 Fargo Street",
-          "products": [{
-            "id": 1,
-            "productId": 1,
-            "xs": 5,
-            "s":5,
-            "m": 5,
-            "designId": 3,
-          }],
-          "special_request": "I am a little lost on designs, so I picked one from your selection.",
-          "quote": 1.50,
-          "workforce_race": false,
-          "processed": true,
-        }
+       {
+        "id": 1,
+        "userId": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "johndoe@email.com",
+        "phone": 1234567890,
+        "address": "123 Fargo Street",
+        "special_request": "I am a little lost on designs, so I picked one from your selection.",
+        "quote": 1.5,
+        "workforce_race": 0,
+        "processed": 1,
+        "createdAt": "2024-01-31 08:31:37",
+        "updatedAt": "2024-01-31 08:31:37",
+        "Batches.id": 1,
+        "Batches.productId": 1,
+        "Batches.orderId": 1,
+        "Batches.cartId": 1,
+        "Batches.xs": 5,
+        "Batches.s": 5,
+        "Batches.m": 5,
+        "Batches.l": null,
+        "Batches.xl": null,
+        "Batches.xxl": null,
+        "Batches.xxxl": null,
+        "Batches.xxxxl": null,
+        "Batches.xxxxxl": null,
+        "Batches.designId": 3,
+        "Batches.userDesignId": null,
+        "Batches.note": "All tshirts have this design",
+        "Batches.createdAt": "2024-01-31 08:31:37",
+        "Batches.updatedAt": "2024-01-31 08:31:37",
+        "Batches.DesignId": 3,
+        "Batches.Design.id": 3,
+        "Batches.Design.design_url": "https://allutestbucket.s3.amazonaws.com/aventura_3.png",
+        "Batches.Design.text_layers": 1,
+        "Batches.Design.design_price": 0.5,
+        "Batches.Product.id": 1,
+        "Batches.Product.name": "Heavy-T",
+        "Batches.Product.size": "[\"small\",\"medium\",\"large\",\"x-large\",\"2x-large\",\"3x-large\"]",
+        "Batches.Product.description": "Sizes larger than xl will vary in price.",
+        "Batches.Product.price": 9.99,
+        "Batches.Product.createdAt": "2024-01-31 08:31:37",
+        "Batches.Product.updatedAt": "2024-01-31 08:31:37"
+        },
       ]
     }
     ```
-### Get a single order.
+### Get user orders.
 
-Returns a single order by id.
+Returns user orders by id.
 
 * Require Authentication: true
 * Request
@@ -1431,22 +1468,50 @@ Returns a single order by id.
     {
       "Orders": [
         {
-          "id": 1,
-          "userId": 2,
-          "address": "123 Fargo Street",
-          "products": [{
-            "id": 1,
-            "productId": 1,
-            "xs": 5,
-            "s":5,
-            "m": 5,
-            "designId": 3,
-          }],
-          "special_request": "I am a little lost on designs, so I picked one from your selection.",
-          "quote": 1.50,
-          "workforce_race": false,
-          "processed": true,
-        }
+        "id": 1,
+        "userId": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "johndoe@email.com",
+        "phone": 1234567890,
+        "address": "123 Fargo Street",
+        "special_request": "I am a little lost on designs, so I picked one from your selection.",
+        "quote": 1.5,
+        "workforce_race": 0,
+        "processed": 1,
+        "createdAt": "2024-01-31 08:31:37",
+        "updatedAt": "2024-01-31 08:31:37",
+        "Batches.id": 1,
+        "Batches.productId": 1,
+        "Batches.orderId": 1,
+        "Batches.cartId": 1,
+        "Batches.xs": 5,
+        "Batches.s": 5,
+        "Batches.m": 5,
+        "Batches.l": null,
+        "Batches.xl": null,
+        "Batches.xxl": null,
+        "Batches.xxxl": null,
+        "Batches.xxxxl": null,
+        "Batches.xxxxxl": null,
+        "Batches.designId": 3,
+        "Batches.userDesignId": null,
+        "Batches.note": "All tshirts have this design",
+        "Batches.createdAt": "2024-01-31 08:31:37",
+        "Batches.updatedAt": "2024-01-31 08:31:37",
+        "Batches.DesignId": 3,
+        "Batches.Design.id": 3,
+        "Batches.Design.design_url": "https://allutestbucket.s3.amazonaws.com/aventura_3.png",
+        "Batches.Design.text_layers": 1,
+        "Batches.Design.design_price": 0.5,
+        "Batches.Product.id": 1,
+        "Batches.Product.name": "Heavy-T",
+        "Batches.Product.size": "[\"small\",\"medium\",\"large\",\"x-large\",\"2x-large\",\"3x-large\"]",
+        "Batches.Product.description": "Sizes larger than xl will vary in price.",
+        "Batches.Product.price": 9.99,
+        "Batches.Product.createdAt": "2024-01-31 08:31:37",
+        "Batches.Product.updatedAt": "2024-01-31 08:31:37"
+        },
       ]
     }
     ```
