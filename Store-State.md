@@ -33,8 +33,11 @@ Store =  {
   		
 },
   Designs: {
-      { isLoaded: Boolean, allDesigns: [designId]: {designData}, userDesigns: null},
+      { isLoaded: Boolean, 
+        allDesigns: [designId]: {designData}, 
+        userDesigns: null
+      },
       optionalOrderedList: [],
-}
+  }
   
 ```
