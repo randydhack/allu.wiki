@@ -9,30 +9,21 @@ Store =  {
 
   Products: {
 //Use Listings slice when on search or landing page
-	allProducts: {
-       [productId]: {productData}, 
+	allProducts: [productId]: {productData},
 //Might not need singleProduct
-      singleProduct: {
-      productId: productData,
-      optionalOrderedList: [],
+        singleProduct: {productId: productData}
   },
-
-  },
-	
   Orders: {
    allOrders: {
       [orderId]: {orderData}
-      optionalOrderedList: [],
     },
    singleOrder: {orderData}
   		
-},
+  },
   Designs: {
-      { isLoaded: Boolean, 
-        allDesigns: [designId]: {designData}, 
-        userDesigns: null
-      },
-      optionalOrderedList: [],
+     isLoaded: Boolean, 
+     allDesigns: [designId]: {designData}, 
+     userDesigns: null 
   }
   
 ```
