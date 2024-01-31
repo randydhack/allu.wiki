@@ -21,14 +21,7 @@ Store =  {
       },
   optionalOrderedList: [],
   },
-//Use Listing slice when on individual product page
-     singleProduct: {
-       productData,
-       ProductImages: [imagesData],
-       User: {
-	     sellerData,
-	    },
-    },
+
   },
 	
   Reviews: {
@@ -56,6 +49,5 @@ Product: {
 			optionalOrderedList: [],
   },
 },
-    Search:
-{[productId]: {productData}}
+  
 ```
