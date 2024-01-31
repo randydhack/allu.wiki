@@ -25,11 +25,8 @@ Store =  {
   },
 	
   Orders: {
-//Use product slice when on product page
-allOrders: {
-      [orderId]: {
-        orderData,
-                 }
+   allOrders: {
+      [orderId]: {orderData}
       optionalOrderedList: [],
     },
 //Use user slice when/if looking at logged-in user reviews
