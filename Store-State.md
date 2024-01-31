@@ -7,7 +7,7 @@ Store = {
   Cart: {CartData}
 
   Products: {
-     allProducts: [productId]: {productData},
+     allProducts: [productId]: {productData, productImages: productImagesData},
      //Might not need singleProduct
      singleProduct: {productData}
   },
