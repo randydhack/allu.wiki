@@ -1,3 +1,6 @@
+## Redux Store Shape
+
+```js
 Store =  {
   Session: {user: {userData}},
 
@@ -50,3 +53,4 @@ Product: {
 },
     Search:
 {[productId]: {productData}}
+```
