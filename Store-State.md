@@ -29,20 +29,7 @@ Store =  {
       [orderId]: {orderData}
       optionalOrderedList: [],
     },
-//Use user slice when/if looking at logged-in user reviews
-  		User: {
-            [reviewId]: {
- 			reviewData,
-			User: {
-			  userData,
-		     },
-			Product: {
-                 productData,
-               },
-               ReviewImages: [imagesData]
-              },
-			optionalOrderedList: [],
-  },
+  		
 },
   
 ```
