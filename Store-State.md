@@ -32,5 +32,9 @@ Store =  {
    singleOrder: {orderData}
   		
 },
+  Designs: {
+      [designId]: { isLoaded: Boolean, allDesigns: {designData}, userDesigns: null},
+      optionalOrderedList: [],
+}
   
 ```
