@@ -13,7 +13,9 @@ Store =  {
 	allProducts: {
        [productId]: {
          productData,
-   }, singleProduct: {
+   }, 
+//Might not need singleProduct
+      singleProduct: {
       productId: {
         {productData}
       },
