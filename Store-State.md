@@ -11,7 +11,7 @@ Store =  {
 //Use Listings slice when on search or landing page
 	allProducts: [productId]: {productData},
 //Might not need singleProduct
-        singleProduct: {productId: productData}
+        singleProduct: {productData}
   },
   Orders: {
    allOrders: {
