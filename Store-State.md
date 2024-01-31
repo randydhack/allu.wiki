@@ -24,14 +24,12 @@ Store =  {
 
   },
 	
-  Reviews: {
+  Orders: {
 //Use product slice when on product page
-Product: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-      },
+allOrders: {
+      [orderId]: {
+        orderData,
+                 }
       optionalOrderedList: [],
     },
 //Use user slice when/if looking at logged-in user reviews
