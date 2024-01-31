@@ -13,7 +13,10 @@ Store =  {
 	allProducts: {
        [productId]: {
          productData,
-   },
+   }, singleProduct: {
+      productId: {
+        {productData}
+      },
   optionalOrderedList: [],
   },
 //Use Listing slice when on individual product page
