@@ -4,7 +4,7 @@
 Store =  {
   Session: {isAuth: Boolean, user: {userData}},
 
-  Cart: {CartData}
+  Carts: {CartData}
 
   Products: {
 	allProducts: [productId]: {productData},
