@@ -24,6 +24,7 @@ Store = {
   Batches: {
      isLoaded: Boolean, 
      allBatches: {[batchId]: batchData}, 
-     singleBatch: {batchData}}
+     singleBatch: {batchData}
+  },
   
 ```
